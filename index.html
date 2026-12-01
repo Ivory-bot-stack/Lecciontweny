@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lección 23: Buscad la paz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#14233d;--soft:#4b5a74;--accent:#5a7a24;--glow:#e8a860;
+  --g1:#dce9f9;--g2:#f8e7d0;--g3:#e2eed2;--g4:#cfe0f6;
+  --glass:rgba(255,255,255,.5);--glass-b:rgba(255,255,255,.75);--shadow:rgba(40,60,100,.18);
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--ink:#eaf0f9;--soft:#a5b3ca;--accent:#bcd387;--glow:#f0b97a;
+  --g1:#081226;--g2:#1b3a63;--g3:#2f4a24;--g4:#5a3a22;--glass:rgba(255,255,255,.07);--glass-b:rgba(255,255,255,.2);--shadow:rgba(0,0,0,.4)}
+}
+:root[data-theme="dark"]{--ink:#eaf0f9;--soft:#a5b3ca;--accent:#bcd387;--glow:#f0b97a;
+  --g1:#081226;--g2:#1b3a63;--g3:#2f4a24;--g4:#5a3a22;--glass:rgba(255,255,255,.07);--glass-b:rgba(255,255,255,.2);--shadow:rgba(0,0,0,.4)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html.lenis{scroll-behavior:auto}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:Outfit,system-ui,sans-serif;font-weight:300;font-size:1.05rem;line-height:1.7;background:var(--g1);overflow-x:hidden}
+h1,h2,.serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500}
+
+/* fondo con degradado animado */
+.bg{position:fixed;inset:0;z-index:-2;background:linear-gradient(125deg,var(--g1),var(--g2),var(--g3),var(--g4),var(--g1));background-size:400% 400%;animation:shift 22s ease-in-out infinite}
+@keyframes shift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+/* orbes parallax */
+.orb{position:fixed;border-radius:50%;filter:blur(60px);opacity:.55;z-index:-1;pointer-events:none;will-change:transform}
+.o1{width:46vmax;height:46vmax;left:-14vmax;top:-10vmax;background:var(--g2)}
+.o2{width:36vmax;height:36vmax;right:-12vmax;top:40vh;background:var(--glow);opacity:.28}
+.o3{width:40vmax;height:40vmax;left:10vw;top:110vh;background:var(--accent);opacity:.25}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:60;pointer-events:none}
+.cur{position:fixed;left:0;top:0;width:260px;height:260px;margin:-130px 0 0 -130px;border-radius:50%;pointer-events:none;z-index:59;
+  background:radial-gradient(circle,color-mix(in srgb,var(--glow) 40%,transparent),transparent 65%);mix-blend-mode:screen;opacity:0;transition:opacity .4s}
+@media (hover:none){.cur{display:none}}
+
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:3rem 1.5rem;position:relative}
+.dove{width:min(200px,50vw);color:var(--ink);filter:drop-shadow(0 0 26px color-mix(in srgb,var(--glow) 70%,transparent));animation:float 6s ease-in-out infinite}
+.dove .leaf{fill:var(--accent)}
+@keyframes float{50%{transform:translateY(-14px) rotate(-2deg)}}
+.hero small{letter-spacing:.08em;color:var(--soft);margin-top:1.4rem}
+.hero h1{font-size:clamp(3.2rem,14vw,7rem);line-height:.95;margin:.4rem 0 1rem;
+  background:linear-gradient(100deg,var(--ink),var(--accent),var(--glow),var(--ink));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 9s linear infinite}
+@keyframes shine{to{background-position:-300% 0}}
+.hero p{max-width:26ch;color:var(--soft);margin:0 auto}
+.in{opacity:0;transform:translateY(18px);animation:up 1s cubic-bezier(.2,.7,.2,1) forwards}
+.hero>.in:nth-child(2){animation-delay:.2s}.hero>.in:nth-child(3){animation-delay:.4s}.hero>.in:nth-child(4){animation-delay:.6s}
+@keyframes up{to{opacity:1;transform:none}}
+.down{position:absolute;bottom:1.6rem;width:1px;height:50px;background:linear-gradient(var(--accent),transparent);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.3}}
+
+main{max-width:760px;margin:0 auto;padding:0 1.2rem 4rem}
+/* glassmorphism */
+.glass{position:relative;margin:0 0 1.6rem;padding:2rem 1.6rem;border-radius:28px;background:var(--glass);
+  -webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5);
+  border:1px solid var(--glass-b);box-shadow:0 20px 50px -20px var(--shadow),inset 0 1px 0 var(--glass-b);overflow:hidden}
+.glass::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;
+  background:radial-gradient(260px circle at var(--sx,50%) var(--sy,0%),color-mix(in srgb,var(--glow) 35%,transparent),transparent 70%)}
+.glass:hover::before{opacity:1}
+.glass>*{position:relative}
+h2{font-size:clamp(2rem,7vw,2.7rem);line-height:1.1;margin:0 0 1.1rem}
+p{margin:0 0 1rem}
+.muted{color:var(--soft)}
+ul.dots{list-style:none;padding:0;margin:0}
+ul.dots li{padding-left:1.6rem;position:relative;margin-bottom:.8rem}
+ul.dots li::before{content:"";position:absolute;left:0;top:.7em;width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+.verse{text-align:center;padding:1.2rem 0 0}
+.verse q{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:clamp(1.5rem,5.5vw,2.2rem);line-height:1.3;quotes:"“" "”"}
+.verse cite{display:block;margin-top:.8rem;font-style:normal;color:var(--accent);font-weight:500;font-size:.95rem}
+.two{display:grid;gap:1rem;grid-template-columns:1fr 1fr;margin-top:1.4rem}
+.two div{padding:1.1rem 1.2rem;border-radius:20px;border:1px solid var(--glass-b);background:var(--glass);font-size:.97rem;line-height:1.55}
+.two b{display:block;font-weight:500;margin-bottom:.3rem}
+.steps{display:flex;gap:.8rem;margin:1.4rem 0}
+.steps div{flex:1;border-top:2px solid var(--accent);padding-top:.7rem;font-weight:400}
+.steps span{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:2.2rem;color:var(--accent);line-height:1}
+.flip{perspective:900px;width:100%;border:0;background:none;padding:0;margin:1rem 0 0;cursor:pointer;color:inherit;font:inherit;display:block}
+.flip .card{position:relative;display:block;min-height:230px;transition:transform .9s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d}
+.flip[aria-pressed="true"] .card{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1.5rem;border-radius:22px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.front{background:linear-gradient(135deg,var(--accent),var(--glow),var(--accent));background-size:300% 300%;animation:shift 10s ease infinite;color:#10200a}
+.front .serif{font-size:3.8rem;line-height:1}
+.back{background:var(--glass);border:1px solid var(--glass-b);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transform:rotateY(180deg);line-height:1.6}
+.hint{font-size:.85rem;opacity:.75;margin-top:.6rem}
+.big{text-align:center;padding:3.2rem 1.6rem}
+.big h2{font-size:clamp(2.6rem,10vw,4rem)}
+.big p{max-width:30ch;margin:0 auto}
+details{border-bottom:1px solid var(--glass-b);padding:1rem 0}
+details:last-child{border:0}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:1rem;font-weight:400}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--accent);font-size:1.6rem;line-height:1;transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:.8rem 0 0;color:var(--soft)}
+.check{display:flex;gap:.9rem;align-items:flex-start;padding:.8rem 0;cursor:pointer}
+.check input{appearance:none;-webkit-appearance:none;flex:none;width:26px;height:26px;margin-top:.15rem;border:1.5px solid var(--accent);border-radius:50%;display:grid;place-content:center;transition:background .25s,box-shadow .25s}
+.check input::after{content:"";width:10px;height:6px;border-left:2px solid var(--g1);border-bottom:2px solid var(--g1);transform:rotate(-45deg) scale(0);transition:transform .25s;margin-top:-2px}
+.check input:checked{background:var(--accent);box-shadow:0 0 16px var(--accent)}
+.check input:checked::after{transform:rotate(-45deg) scale(1)}
+.check input:checked+span{opacity:.55;text-decoration:line-through}
+.prog{height:5px;background:var(--glass-b);border-radius:5px;overflow:hidden;margin:1rem 0 .4rem}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--glow));transition:width .6s}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+footer{text-align:center;color:var(--soft);padding:1rem 1.5rem 3rem;font-size:.9rem}
+
+/* preloader */
+body.loading{overflow:hidden}
+body.loading .in{animation-play-state:paused}
+.pre{position:fixed;inset:0;z-index:100;display:grid;place-items:center;color:var(--ink);animation:preOut .5s 9s forwards}
+@keyframes preOut{to{opacity:0;visibility:hidden}}
+.pre-t,.pre-b{position:absolute;left:0;right:0;height:50.5%;background:linear-gradient(135deg,var(--g1),var(--g2))}
+.pre-t{top:0}.pre-b{bottom:0}
+.pre-c{position:relative;text-align:center}
+.pre svg{width:150px;overflow:visible}
+.pre .fillin{opacity:0;fill:var(--accent)}
+.pre-n{font-size:3.6rem;line-height:1;margin-top:.8rem;font-family:"Cormorant Garamond",Georgia,serif}
+.pre-l{color:var(--soft);letter-spacing:.1em;font-size:.95rem}
+/* progreso, three.js, AOS */
+#sp{position:fixed;left:0;top:0;right:0;height:3px;z-index:90;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,var(--accent),var(--glow))}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+[data-aos]{transition-duration:.9s;transition-timing-function:cubic-bezier(.2,.7,.2,1)}
+[data-aos^=fade],[data-aos=zoom-in]{opacity:0;transition-property:opacity,transform}
+[data-aos^=fade].aos-animate,[data-aos=zoom-in].aos-animate{opacity:1;transform:none}
+[data-aos=fade-up]{transform:translate3d(0,40px,0)}
+[data-aos=fade-right]{transform:translate3d(-40px,0,0)}
+[data-aos=fade-left]{transform:translate3d(40px,0,0)}
+[data-aos=zoom-in]{transform:scale(.8)}
+/* scroll reveal */
+.r{opacity:0;transform:translateY(34px) scale(.98);filter:blur(6px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1),filter .9s;transition-delay:var(--d,0s)}
+.r.on{opacity:1;transform:none;filter:none}
+@media (max-width:520px){.two{grid-template-columns:1fr}.steps{flex-direction:column}.glass{padding:1.6rem 1.25rem}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.in,.r{opacity:1;transform:none;filter:none}.cur,#fx{display:none}}
+</style>
+</head>
+<body class="loading">
+<div class="pre" id="pre" aria-hidden="true">
+  <div class="pre-t"></div><div class="pre-b"></div>
+  <div class="pre-c">
+    <svg viewBox="-14 0 140 90" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+      <path class="draw" d="M10 40 C30 30 45 38 55 48 C62 30 80 14 105 12 C98 24 92 32 84 40 C96 38 106 40 112 44 C100 50 90 52 80 54 C76 68 62 78 44 78 C54 70 56 62 54 56 C40 56 24 52 10 40 Z"/>
+      <path class="draw" d="M10 40 C2 46 -4 52 -10 54"/>
+      <g class="fillin" stroke="none"><ellipse cx="-1" cy="46" rx="5" ry="2.4" transform="rotate(-35 -1 46)"/><ellipse cx="-6" cy="51" rx="5" ry="2.4" transform="rotate(25 -6 51)"/></g>
+    </svg>
+    <div class="pre-n" id="num">0%</div>
+    <div class="pre-l">Buscad la paz</div>
+  </div>
+</div>
+<div id="sp"></div>
+<canvas id="gl"></canvas>
+<div class="bg"></div>
+<div class="orb o1" data-speed=".12"></div>
+<div class="orb o2" data-speed=".28"></div>
+<div class="orb o3" data-speed=".2"></div>
+<canvas id="fx"></canvas>
+<div class="cur" id="cur"></div>
+
+<header class="hero">
+  <div class="in" data-speed="-.18">
+    <svg class="dove" viewBox="-14 0 140 90" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+      <path d="M10 40 C30 30 45 38 55 48 C62 30 80 14 105 12 C98 24 92 32 84 40 C96 38 106 40 112 44 C100 50 90 52 80 54 C76 68 62 78 44 78 C54 70 56 62 54 56 C40 56 24 52 10 40 Z"/>
+      <circle cx="22" cy="40" r="1.4" fill="currentColor" stroke="none"/>
+      <path d="M10 40 C2 46 -4 52 -10 54"/>
+      <ellipse class="leaf" cx="-1" cy="46" rx="5" ry="2.4" transform="rotate(-35 -1 46)" stroke="none"/>
+      <ellipse class="leaf" cx="-6" cy="51" rx="5" ry="2.4" transform="rotate(25 -6 51)" stroke="none"/>
+    </svg>
+  </div>
+  <small class="in">Lección 23</small>
+  <h1 class="in" data-speed="-.08">Buscad la paz</h1>
+  <p class="in">Vivir en paz con Dios y con los demás</p>
+  <span class="down" aria-hidden="true"></span>
+</header>
+
+<main>
+
+<section class="glass r">
+  <h2>Lo que quiero lograr</h2>
+  <ul class="dots">
+    <li>Entender por qué es tan importante vivir en paz con Dios y con los demás.</li>
+    <li>Ver la paz como una guía para decidir bien.</li>
+    <li>Mostrar la paz de Cristo cuando comparta el evangelio.</li>
+  </ul>
+</section>
+
+<section class="glass r">
+  <div class="verse">
+    <q>Tú guardarás en completa paz a aquel cuyo pensamiento en ti persevera; porque en ti ha confiado.</q>
+    <cite>Isaías 26:3</cite>
+  </div>
+</section>
+
+<section class="glass r">
+  <h2>Sin paz, las bendiciones se frenan</h2>
+  <p>Dios quiere bendecir a Su pueblo. Pero muchas veces la bendición se detiene porque no vivimos en paz con Dios ni con los demás.</p>
+  <p class="muted">Todos hemos perdido la paz alguna vez. Lo importante es aprender a recuperarla y a cuidarla.</p>
+  <div class="verse" style="padding:1.2rem 0">
+    <q>¡Gloria a Dios en las alturas, y en la tierra paz, buena voluntad para con los hombres!</q>
+    <cite>Lucas 2:14</cite>
+  </div>
+  <p>Jesús vino por eso. Antes de Él, el pecado nos tenía lejos de Dios. Cristo nos reconcilió con el Padre y puso paz otra vez en el corazón.</p>
+</section>
+
+<section class="glass r">
+  <h2>Hagamos el bien</h2>
+  <p>No basta con evitar lo malo. También hay que hacer lo correcto.</p>
+  <p>Buscar la paz es decidir a propósito vivir bien con Dios y con la gente. A veces creemos que perdonar ya es suficiente, pero el Señor nos pide un paso más: hacer el bien.</p>
+  <div class="two">
+    <div class="r"><b>Cuando no hay paz</b>El enemigo siembra contienda, resentimiento y orgullo. La alegría se va y la vida espiritual se debilita.</div>
+    <div class="r" style="--d:.15s"><b>Cuando hay paz</b>El Espíritu Santo nos guía por dentro. Si tomamos una mala decisión, sentimos inquietud. Esa es Su alarma.</div>
+  </div>
+</section>
+
+<section class="glass r">
+  <h2>Primero, paz con Dios</h2>
+  <p>No puedo vivir en paz con los demás si no estoy en paz con Dios. Si fallo, la Biblia dice qué hacer:</p>
+  <div class="steps">
+    <div class="r"><span>1</span>Arrepentirme</div>
+    <div class="r" style="--d:.15s"><span>2</span>Pedir perdón</div>
+    <div class="r" style="--d:.3s"><span>3</span>Empezar de nuevo</div>
+  </div>
+  <div class="verse" style="padding:1rem 0">
+    <q>Si es posible, en cuanto dependa de vosotros, estad en paz con todos los hombres.</q>
+    <cite>Romanos 12:18</cite>
+  </div>
+  <p>Pablo nos dice que bendigamos a quien nos persigue, que no paguemos mal con mal y que venzamos el mal con el bien. Eso pide humildad y un corazón rendido a Dios.</p>
+</section>
+
+<section class="glass r">
+  <h2>¿Qué significa paz?</h2>
+  <p class="muted">En hebreo se dice <em>shalom</em>. Toca la tarjeta.</p>
+  <button class="flip" id="flip" aria-pressed="false" aria-label="Voltear tarjeta de Shalom">
+    <span class="card">
+      <span class="face front"><span class="serif">Shalom</span><span class="hint">Toca para ver</span></span>
+      <span class="face back">Es mucho más que no pelear. Es una relación restaurada, próspera y bendecida por Dios. Donde hay paz, hay unidad y crecimiento.</span>
+    </span>
+  </button>
+</section>
+
+<section class="glass r">
+  <h2>La paz y el evangelismo</h2>
+  <p>Cuando el pueblo de Dios vive en paz, el ambiente cambia: hay libertad, las oraciones son escuchadas y el evangelio avanza con poder.</p>
+  <p>Donde hay conflicto y división, el enemigo aprovecha para frenar el Reino.</p>
+  <p class="muted">Quien vive con ansiedad y desesperación necesita ver creyentes que caminan en la paz de Dios. Nuestra vida anuncia que Cristo transforma corazones. Un líder lleno de paz no se queda encerrado en el templo: sale a reconciliar a otros con Dios.</p>
+</section>
+
+<section class="glass big r">
+  <h2>Mi paz os doy</h2>
+  <p>La paz de Cristo cambia mi corazón y me envía a ganar almas. Hoy puedo llevar el evangelio a quien vive sin esperanza.</p>
+</section>
+
+<section class="glass r">
+  <h2>Preguntas</h2>
+  <details>
+    <summary>¿Por qué es imposible vivir en victoria sin la paz de Dios?</summary>
+    <p>Porque sin paz las bendiciones se detienen, la alegría desaparece y la vida espiritual se debilita.</p>
+  </details>
+  <details>
+    <summary>¿Qué significa la palabra “Shalom”?</summary>
+    <p>Una relación restaurada, próspera y bendecida por Dios. No es solo la ausencia de conflicto.</p>
+  </details>
+  <details>
+    <summary>¿Cómo influye la paz en nuestro testimonio?</summary>
+    <p>Mi vida anuncia que Cristo transforma corazones, y la paz me impulsa a llevar el mensaje a otros.</p>
+  </details>
+</section>
+
+<section class="glass r">
+  <h2>Esta semana</h2>
+  <label class="check"><input type="checkbox"><span>Revisar mi corazón y pedirle perdón a Dios si dejé entrar contienda o resentimiento.</span></label>
+  <label class="check"><input type="checkbox"><span>Resolver cualquier conflicto pendiente y hacer las paces.</span></label>
+  <label class="check"><input type="checkbox"><span>Compartir el mensaje de paz con alguien que no conoce a Cristo.</span></label>
+  <div class="prog"><i id="bar"></i></div>
+  <small class="muted" id="count">0 de 3 listos</small>
+</section>
+
+<section class="glass r">
+  <div class="verse">
+    <q>Honra a Jehová con tus bienes, y con las primicias de todos tus frutos.</q>
+    <cite>Proverbios 3:9</cite>
+  </div>
+  <p class="muted" style="text-align:center;margin:1.2rem 0 0">Un corazón en paz con Dios también lo honra con sus recursos. Las ofrendas son gratitud y una forma de apoyar que el evangelio llegue más lejos.</p>
+</section>
+
+</main>
+<footer>Lección 23: Buscad la paz</footer>
+
+<script>
+(function(){
+var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* scroll reveal */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.r').forEach(function(el){io.observe(el)});
+
+/* parallax (scroll + puntero) */
+var px=0,py=0,sy=0,ticking=false,pe=document.querySelectorAll('[data-speed]');
+function par(){
+  pe.forEach(function(el){
+    var s=parseFloat(el.dataset.speed);
+    el.style.transform='translate3d('+(px*s*60)+'px,'+(-sy*s+py*s*40)+'px,0)';
+  });
+  ticking=false;
+}
+function req(){if(!ticking&&!reduce){ticking=true;requestAnimationFrame(par)}}
+addEventListener('scroll',function(){sy=scrollY;req()},{passive:true});
+
+/* cursor interactivo: luz + partículas */
+var cv=document.getElementById('fx'),cx=cv.getContext('2d'),cur=document.getElementById('cur'),W,H,dpr=Math.min(devicePixelRatio||1,2);
+function size(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
+size();addEventListener('resize',size);
+var ps=[],mx=W/2,my=H/2,lx=mx,ly=my,cols=[];
+function getCols(){var cs=getComputedStyle(document.documentElement);cols=[cs.getPropertyValue('--accent').trim(),cs.getPropertyValue('--glow').trim()]}
+getCols();matchMedia('(prefers-color-scheme:dark)').addEventListener('change',getCols);
+function spawn(x,y,n,burst){
+  for(var i=0;i<n;i++){
+    var a=Math.random()*6.283,v=burst?1+Math.random()*3:.3+Math.random()*.9;
+    ps.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-.3,l:1,d:.012+Math.random()*.014,r:1.5+Math.random()*2.5,c:cols[(Math.random()*2)|0]});
+  }
+  if(ps.length>220)ps.splice(0,ps.length-220);
+}
+addEventListener('pointermove',function(e){
+  mx=e.clientX;my=e.clientY;px=(mx/W-.5);py=(my/H-.5);
+  cur.style.opacity=1;if(!reduce){spawn(mx,my,2,false);req()}
+  var g=e.target.closest&&e.target.closest('.glass');
+  if(g){var b=g.getBoundingClientRect();g.style.setProperty('--sx',(e.clientX-b.left)+'px');g.style.setProperty('--sy',(e.clientY-b.top)+'px')}
+},{passive:true});
+addEventListener('pointerdown',function(e){if(!reduce)spawn(e.clientX,e.clientY,18,true)});
+document.addEventListener('mouseleave',function(){cur.style.opacity=0});
+function loop(){
+  lx+=(mx-lx)*.12;ly+=(my-ly)*.12;
+  cur.style.transform='translate3d('+lx+'px,'+ly+'px,0)';
+  cx.clearRect(0,0,W,H);
+  for(var i=ps.length-1;i>=0;i--){
+    var p=ps[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.012;p.l-=p.d;
+    if(p.l<=0){ps.splice(i,1);continue}
+    cx.globalAlpha=p.l;cx.fillStyle=p.c;cx.shadowColor=p.c;cx.shadowBlur=10;
+    cx.beginPath();cx.arc(p.x,p.y,p.r*p.l+.4,0,6.283);cx.fill();
+  }
+  cx.globalAlpha=1;cx.shadowBlur=0;
+  requestAnimationFrame(loop);
+}
+if(!reduce)loop();
+
+/* tarjeta shalom */
+var flip=document.getElementById('flip');
+flip.addEventListener('click',function(){flip.setAttribute('aria-pressed',flip.getAttribute('aria-pressed')==='true'?'false':'true')});
+
+/* checklist */
+var boxes=document.querySelectorAll('.check input');
+function upd(){
+  var n=0;boxes.forEach(function(b){if(b.checked)n++});
+  document.getElementById('bar').style.width=(n/boxes.length*100)+'%';
+  document.getElementById('count').textContent=n===boxes.length?'¡Listo! Que la paz te acompañe':n+' de '+boxes.length+' listos';
+}
+boxes.forEach(function(b){b.addEventListener('change',function(){upd();if(b.checked&&!reduce){var r=b.getBoundingClientRect();spawn(r.left+13,r.top+13,22,true)}})});
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,body=document.body,pre=document.getElementById('pre'),lenis=null;
+function end(){body.classList.remove('loading');if(lenis)lenis.start();if(pre)pre.remove();if(window.AOS)AOS.refresh()}
+
+/* Lenis: scroll suave */
+if(window.Lenis&&!reduce){lenis=new Lenis({duration:1.2});lenis.stop();
+  if(window.gsap&&window.ScrollTrigger){lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(function(t){lenis.raf(t*1000)});gsap.ticker.lagSmoothing(0)}
+  else{(function f(t){lenis.raf(t);requestAnimationFrame(f)})(0)}}
+
+/* GSAP: preloader + títulos + barra de progreso */
+if(window.gsap&&!reduce){
+  var paths=pre.querySelectorAll('.draw'),o={v:0},num=document.getElementById('num');
+  paths.forEach(function(p){var L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L});
+  gsap.timeline({onComplete:end})
+   .to(paths,{strokeDashoffset:0,duration:1.8,ease:'power2.inOut',stagger:.2},0)
+   .to(o,{v:100,duration:2.1,ease:'power1.inOut',onUpdate:function(){num.textContent=Math.round(o.v)+'%'}},0)
+   .to('.pre .fillin',{opacity:1,duration:.6},1.5)
+   .to('.pre-c',{y:-30,opacity:0,duration:.6,ease:'power2.in'},2.4)
+   .to('.pre-t',{yPercent:-100,duration:1.1,ease:'power4.inOut'},2.7)
+   .to('.pre-b',{yPercent:100,duration:1.1,ease:'power4.inOut'},2.7)
+   .add(function(){body.classList.remove('loading')},2.9);
+  gsap.fromTo('.hero h1',{letterSpacing:'.28em'},{letterSpacing:'-.01em',duration:3,ease:'power3.out',delay:2.9});
+  if(window.ScrollTrigger){
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.to('#sp',{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:.3}});
+    gsap.utils.toArray('.glass h2').forEach(function(h){
+      gsap.fromTo(h,{clipPath:'inset(0 100% 0 0)',x:-24},{clipPath:'inset(0 0% 0 0)',x:0,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:h,start:'top 88%',once:true}});
+    });
+    gsap.utils.toArray('.glass').forEach(function(g){
+      gsap.fromTo(g,{rotateX:6},{rotateX:0,ease:'none',scrollTrigger:{trigger:g,start:'top bottom',end:'top 60%',scrub:true}});
+    });
+    document.querySelectorAll('details').forEach(function(d){d.addEventListener('toggle',function(){setTimeout(function(){ScrollTrigger.refresh()},50)})});
+  }
+}else{end()}
+
+/* AOS: detalles dentro de los paneles */
+if(window.AOS&&!reduce){
+  function aos(sel,type,step){document.querySelectorAll(sel).forEach(function(el,i){el.classList.remove('r');el.setAttribute('data-aos',type);el.style.transitionDelay=((i%4)*step)+'s'})}
+  aos('.dots li','fade-right',.12);aos('.two div','zoom-in',.15);aos('.steps div','fade-up',.15);aos('.check','fade-left',.12);aos('.verse cite','fade-up',.1);
+  AOS.init({once:true,offset:50});
+}
+
+/* Motion (de Framer Motion): resortes y entradas */
+if(window.Motion&&!reduce){
+  var M=Motion;
+  function tap(el){el.addEventListener('pointerdown',function(){M.animate(el,{scale:[1,.94,1]},{type:'spring',stiffness:300,damping:12})})}
+  tap(document.getElementById('flip'));
+  document.querySelectorAll('summary,.big').forEach(tap);
+  document.querySelectorAll('.verse q').forEach(function(q){q.style.opacity=0;M.inView(q,function(){M.animate(q,{opacity:[0,1],y:[26,0],filter:['blur(8px)','blur(0px)']},{duration:1.3,ease:'easeOut'})})});
+  var bh=document.querySelector('.big h2');bh.style.opacity=0;
+  M.inView(bh,function(){M.animate(bh,{opacity:[0,1],scale:[.8,1]},{type:'spring',stiffness:60,damping:11})});
+}
+
+/* three.js: escena 3D de fondo */
+var gl=document.getElementById('gl');
+if(window.THREE&&!reduce){
+  var cs=getComputedStyle(document.documentElement),acc=new THREE.Color(cs.getPropertyValue('--accent').trim()),glo=new THREE.Color(cs.getPropertyValue('--glow').trim());
+  var R=new THREE.WebGLRenderer({canvas:gl,alpha:true,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio||1,1.5));R.setSize(innerWidth,innerHeight);
+  var S=new THREE.Scene(),C=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,.1,100);C.position.z=9;
+  var ico=new THREE.Mesh(new THREE.IcosahedronGeometry(2.3,1),new THREE.MeshBasicMaterial({color:acc,wireframe:true,transparent:true,opacity:.4}));S.add(ico);
+  var core=new THREE.Mesh(new THREE.IcosahedronGeometry(1.1,0),new THREE.MeshBasicMaterial({color:glo,wireframe:true,transparent:true,opacity:.6}));ico.add(core);
+  var ring=new THREE.Mesh(new THREE.TorusGeometry(3.7,.015,8,160),new THREE.MeshBasicMaterial({color:glo,transparent:true,opacity:.6}));ring.rotation.x=1.2;ico.add(ring);
+  var n=650,pos=new Float32Array(n*3);
+  for(var i=0;i<n;i++){var r=5+Math.random()*10,a=Math.random()*6.283,b=Math.acos(2*Math.random()-1);pos[i*3]=r*Math.sin(b)*Math.cos(a);pos[i*3+1]=r*Math.sin(b)*Math.sin(a);pos[i*3+2]=r*Math.cos(b)}
+  var gg=new THREE.BufferGeometry();gg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  var pts=new THREE.Points(gg,new THREE.PointsMaterial({color:glo,size:.08,transparent:true,opacity:.85}));S.add(pts);
+  var mx=0,my=0;addEventListener('pointermove',function(e){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+  addEventListener('resize',function(){R.setSize(innerWidth,innerHeight);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix()});
+  var t0=performance.now();
+  (function tick(){
+    var t=(performance.now()-t0)/1000,max=Math.max(1,document.documentElement.scrollHeight-innerHeight),p=scrollY/max;
+    ico.rotation.x=t*.12+p*5;ico.rotation.y=t*.18+p*3;core.rotation.y=-t*.4;
+    ico.position.x=Math.cos(p*7+.6)*3.4;ico.position.y=Math.sin(p*5)*1.5-p*1.2;
+    pts.rotation.y=t*.025+mx*.35+p*1.5;pts.rotation.x=my*.25;
+    C.position.x+=(mx*1.2-C.position.x)*.04;C.position.y+=(-my*1.2-C.position.y)*.04;C.lookAt(0,0,0);
+    R.render(S,C);requestAnimationFrame(tick);
+  })();
+}
+})();
+</script>
+</body>
+</html>
